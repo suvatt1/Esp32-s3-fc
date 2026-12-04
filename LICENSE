@@ -1,0 +1,59 @@
+ESP32-S3 Flight Controller PCB & 3-inch Quadcopter Frame
+Copyright 2026 Suwatcha Manop
+
+This repository uses one license per type of content:
+
+  Content                                  License         SPDX identifier   Full text
+  ---------------------------------------  --------------  ----------------  ---------------------------
+  Hardware design files in hardware/:      CERN-OHL-S v2   CERN-OHL-S-2.0    LICENSES/CERN-OHL-S-2.0.txt
+  EasyEDA schematic and PCB sources,
+  Gerber and drill files, SOLIDWORKS
+  frame part and its STEP/STL exports
+
+  Documentation: README.md and docs/       CC BY-SA 4.0    CC-BY-SA-4.0      LICENSES/CC-BY-SA-4.0.txt
+
+  Software                                 none            -                 This repository contains
+                                                                             no software or firmware.
+
+Third-party parts used by the design are not covered by these licenses and
+remain the property of their owners. This includes the ESP32-S3 development
+board, the GY-9250 (MPU-9250) IMU module, the Pololu S9V11F5 regulator, motors,
+propellers, ESCs and other purchased components.
+
+
+-------------------------------------------------------------------------------
+Hardware notice (CERN-OHL-S v2)
+-------------------------------------------------------------------------------
+
+Copyright 2026 Suwatcha Manop.
+
+This source describes Open Hardware and is licensed under the CERN-OHL-S v2.
+
+You may redistribute and modify this source and make products using it under
+the terms of the CERN-OHL-S v2 (https://ohwr.org/cern_ohl_s_v2.txt).
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY,
+INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A
+PARTICULAR PURPOSE. Please see the CERN-OHL-S v2 for applicable conditions.
+
+Source location: https://github.com/suvatt1/Esp32-s3-fc
+
+As per CERN-OHL-S v2 section 4, should You produce hardware based on this
+source, You must where practicable maintain the Source Location visible on
+the PCB, the frame or their documentation, or other products you make using
+this source.
+
+
+-------------------------------------------------------------------------------
+Documentation notice (CC BY-SA 4.0)
+-------------------------------------------------------------------------------
+
+Copyright 2026 Suwatcha Manop.
+
+The documentation in this repository (README.md and the files in docs/) is
+licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (https://creativecommons.org/licenses/by-sa/4.0/).
+
+You may share and adapt it, including for commercial purposes, if you give
+appropriate credit to Suwatcha Manop, provide a link to the license, indicate if
+changes were made, and distribute your contributions under the same license.
