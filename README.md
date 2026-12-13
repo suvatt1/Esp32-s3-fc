@@ -42,6 +42,19 @@ and a matching 3-inch quadcopter frame. Designed in EasyEDA Std 6.5 and SOLIDWOR
 
 ![PCB top and bottom](docs/images/pcb_top_bottom.png)
 
+### PCB 3D model
+
+![PCB v2 3D model in SOLIDWORKS](docs/images/pcb_v2_3d_model.png)
+
+`hardware/pcb/3d/` contains a mechanical model of the bare board, for fitting it into a frame or an enclosure:
+`FC_PCB_v2.SLDPRT` (SOLIDWORKS 2021 source), `FC_PCB_v2.step` (any CAD program) and `FC_PCB_v2.STL` (viewable on GitHub).
+
+- 42.0 × 43.4 × 1.6 mm board with the outline, 4 × M2 holes, the Ø6.8 mm hole near the rear edge,
+  26 castellated half-holes, 2 battery half-slots and 85 plated through-holes, all taken from the EasyEDA board
+- Axes of the SLDPRT and STEP files: +X towards the front (M1/M2 side), +Y up (top side), +Z towards the right side;
+  the bottom face is at Y = 0. The STL is shifted to positive coordinates.
+- Components (ESP32-S3 board, headers, IMU, regulator, capacitors) are not included
+
 ## Pin map
 
 | Function | ESP32-S3 | Pads |
@@ -94,6 +107,9 @@ hardware/
   pcb/easyeda/PCB_ESP32_FC_MPU9250_Modulev2.json        EasyEDA Std PCB source
   pcb/easyeda/ESP32_FC_MPU9250_Module_Schematic.json    EasyEDA Std schematic source
   pcb/gerber/Gerber_ESP32_FC_MPU9250_Modulev2_2026-12-13.zip    Gerber and drill files
+  pcb/3d/FC_PCB_v2.SLDPRT                               PCB 3D model, SOLIDWORKS 2021 part (source)
+  pcb/3d/FC_PCB_v2.step                                 PCB 3D model, STEP
+  pcb/3d/FC_PCB_v2.STL                                  PCB 3D model, mesh
   frame/ESP32_FC_Frame_3inch.SLDPRT                     SOLIDWORKS 2021 part (source)
   frame/ESP32_FC_Frame_3inch.STL                        Mesh for 3D printing
 docs/images/                                            Figures used in this README
@@ -137,6 +153,7 @@ A 4 mm carbon plate weighs about 21 g, a 3 mm plate about 16 g.
 - The Gerber outline (42.0 × 43.4 mm) matches the board. The 26 half-holes and 2 half-slots on the edge are intentional castellations
 - Silkscreen labels added in this revision: 1.0–1.4 mm text with 0.16 mm lines, clear of pads, holes and the board edge
 - The M2 hole patterns of the frame and the PCB coincide (32 × 16.5 mm)
+- The PCB 3D model matches the EasyEDA board: 42.0 × 43.4 × 1.6 mm, all 116 holes and half-holes within 0.005 mm
 - Arm strength estimated with beam theory (cantilever, L = 44.2 mm, 10 × 4 mm PLA section); first arm bending mode ≈ 106 Hz
 
 ![Arm strength by location](docs/images/arm_strength.png)
