@@ -23,6 +23,10 @@ and a matching 3-inch quadcopter frame. Designed in EasyEDA Std 6.5 and SOLIDWOR
 | Motor outputs | 4 ESC pad sets (VBAT / signal / GND) on both sides |
 | Copper pours | VBAT on the top layer, GND on the bottom layer |
 | Mounting | 4 × M2 holes on a 32 × 16.5 mm pattern |
+| Edge connections | 26 plated half-holes (castellated) on the motor and SP1/SP2 pads, 2 plated half-slots for the battery leads |
+| Extra I/O | SP1 and SP2 solder-pad rows (7 pads each) on the side edges |
+| Battery sense | R1 220 kΩ / R2 100 kΩ divider with C3 100 nF on the VBAT_ADC pin (U1 pin 23), ratio 0.3125 |
+| Silkscreen | Pad functions labelled on both sides (motor +/S/−, SP1/SP2 pins, jumper functions) |
 
 ### Frame
 
@@ -52,9 +56,15 @@ and a matching 3-inch quadcopter frame. Designed in EasyEDA Std 6.5 and SOLIDWOR
 | IMU INT | IO10 | P1 pin 8 |
 | IMU chip select (NCS) | IO8 | P1 pin 9 |
 | IMU FSYNC | GND | P1 pin 10 |
+| Battery voltage sense | VBAT_ADC (U1 pin 23) | R1/R2 divider |
+| SP1 pads 1–5 | IO9, IO11, IO13, IO15, IO17 | SP1 (left edge) |
+| SP2 pads 1–5 | IO45, IO42, IO41, IO40 (TX), IO38 (RX) | SP2 (right edge) |
 
 - ESC pads: pin 1 = VBAT, pin 2 = signal, pin 3 = GND.
-- Battery pads J8 (top) and J8B (bottom): pin 1 = GND (−), pin 2 = VBAT (+).
+- Battery pads: J8N (top) and J8BN (bottom) = GND (−), J8P (top) and J8BP (bottom) = VBAT (+).
+- SP1 pad 6 and SP2 pad 6 = GND, SP2 pad 7 = 5 V, SP1 pad 7 = VO (selectable output).
+- VO selection (bottom side): bridge JP13 for VO = V, or JP12 for VO = 5 V. Bridge only one.
+- 1S solder jumper (top side): connects VBAT (+) to the V rail (U1 pins 9 and 20).
 - Regulator J7: pin 1 = VIN (VBAT), pin 2 = GND, pin 3 = 5 V output to the ESP32-S3 board and the IMU.
 - The front of the board is the M1/M2 side.
 
@@ -68,6 +78,9 @@ and a matching 3-inch quadcopter frame. Designed in EasyEDA Std 6.5 and SOLIDWOR
 | 1 | J7 | Pololu S9V11F5 5 V step-up/step-down regulator | 3 pins |
 | 1 | C2 | 470 µF 25 V low-ESR electrolytic capacitor, radial, 3.5 mm pitch | Battery input |
 | 1 | C1 | 47 µF 25 V electrolytic capacitor, SMD, Ø6.3 mm | Battery input |
+| 1 | R1 | 220 kΩ resistor, 0603 | Battery-voltage divider |
+| 1 | R2 | 100 kΩ resistor, 0603 | Battery-voltage divider |
+| 1 | C3 | 100 nF capacitor, 0603 | VBAT_ADC filter |
 | – | J1–J3, J6, J3B–J6B | ESC solder pads, 1.25 × 2.5 mm, 2 mm pitch | Solder the ESC wires |
 | – | J8, J8B | Battery solder pads, 6.4 × 3.4 mm | 2S LiPo lead |
 | 4 | – | M2 screws with nuts or standoffs | Board to frame |
@@ -80,7 +93,7 @@ Motors, propellers, ESCs and the battery are not part of this design.
 hardware/
   pcb/easyeda/PCB_ESP32_FC_MPU9250_Modulev2.json        EasyEDA Std PCB source
   pcb/easyeda/ESP32_FC_MPU9250_Module_Schematic.json    EasyEDA Std schematic source
-  pcb/gerber/Gerber_ESP32_FC_MPU9250_Modulev2_2026-12-04.zip    Gerber and drill files
+  pcb/gerber/Gerber_ESP32_FC_MPU9250_Modulev2_2026-12-13.zip    Gerber and drill files
   frame/ESP32_FC_Frame_3inch.SLDPRT                     SOLIDWORKS 2021 part (source)
   frame/ESP32_FC_Frame_3inch.STL                        Mesh for 3D printing
 docs/images/                                            Figures used in this README
@@ -94,10 +107,12 @@ Open the EasyEDA sources in EasyEDA Standard with **File › Open › EasyEDA So
 
 ### PCB
 
-Upload the Gerber zip to a PCB manufacturer such as JLCPCB. A standard 2-layer process is enough:
+Upload the Gerber zip to a PCB manufacturer such as JLCPCB:
 
 - 2 layers, FR-4, 1.6 mm, 42 × 43.4 mm
-- HASL surface finish (with lead or lead-free). Every part is through-hole or has pads of at least 1.25 mm, so ENIG is not needed.
+- **Castellated holes: Yes.** The board edge cuts through 26 plated holes (Ø1.09 mm on SP1/SP2, Ø1.30 mm on the motor pads)
+  and 2 plated 2.54 mm slots (battery leads). Without the castellated-hole process the plating in these half-holes can tear.
+- ENIG surface finish is recommended for the castellated edges. HASL is also possible.
 - Design rules used: 0.152 mm (6 mil) clearance, 0.2 mm minimum track, 0.3 mm via drill
 
 ### Frame, 3D printed
@@ -118,8 +133,9 @@ A 4 mm carbon plate weighs about 21 g, a 3 mm plate about 16 g.
 ## Design checks
 
 - EasyEDA design-rule check: 0 errors
-- All 13 multi-pad nets are connected, including through the copper pours
-- The Gerber outline (42.0 × 43.4 mm) matches the board, and copper stays at least 0.5 mm from the edge
+- All 25 multi-pad nets are connected, including through the copper pours (the 8 single-pad nets are unused U1 pins)
+- The Gerber outline (42.0 × 43.4 mm) matches the board. The 26 half-holes and 2 half-slots on the edge are intentional castellations
+- Silkscreen labels added in this revision: 1.0–1.4 mm text with 0.16 mm lines, clear of pads, holes and the board edge
 - The M2 hole patterns of the frame and the PCB coincide (32 × 16.5 mm)
 - Arm strength estimated with beam theory (cantilever, L = 44.2 mm, 10 × 4 mm PLA section); first arm bending mode ≈ 106 Hz
 
